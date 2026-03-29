@@ -94,10 +94,21 @@ def update_book(book_id:int, books_update: BooksUpdate):
 
 
 
+# Now let see how can delete a book in our library # I almost forget to 
+
+@app.delete('/books/{book_id}')
+def delete_book(book_id:int):
+    for book in library:
+        if book["id"] == book_id:
+            library.remove(book)
+            return {"message":"Book delected"}
+    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="Book not found")        
 
 
 
 
+
+# We this we have completed our crud operations
 
 
 

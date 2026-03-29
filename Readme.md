@@ -75,3 +75,29 @@ Let start writing our models and jsonify requests into another file call post.py
 Let move on to the crud operation  for this i gonna create a file call CRUD.py
 For a Crud operation we mainly have  4 steps involves
 C = Create, R=Read, U=Update, D=Delete
+
+
+**DataBase connection in Fastapi mainly SQLalchemy**
+Sqlalchemy is a poweful python library allows us work and interact with database using raw SQL quries is also used in technologies like flasks
+SQLalchemy is mainly a very flexible choice in  handling requests in python database.
+We use database in Fastapi mainly become database permit to persist data and also  : 
+1. Save user
+2. Store application data
+3. Build real world applications
+
+With SQLalchemy **ORM(object oriented Mapper)** all of that is possible and quit easy. 
+So all our objects will be store as data tables  all that from our python objects.
+**ORM(object oriented Mapper)**  Let user interact with database using python instaed of SQL objects. So we define python class that we will converted into SQL by SQLAlchemy and this make code cleander and pythonic.
+
+**Let now  create a simple file with name database.py** since the intruttors uses MYSQL we gonna use it also so i will launchde my docker container.
+Create a new db with name fastapi_db then install sqlaclchemy and pymqsql modules for workinf with .
+
+
+After the creation of our database model we need to create a model.py file 
+
+When done with the creation of our db model we can now create our tables . So create a file with name **create_table.py**
+Then run the program create_table.py to run our create a the table into our database
+
+**Now let create a file with name project.py where we gonna continous and mainly finally the use of a db in Fastapi**
+
+
