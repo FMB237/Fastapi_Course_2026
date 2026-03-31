@@ -101,3 +101,60 @@ Then run the program create_table.py to run our create a the table into our data
 **Now let create a file with name project.py where we gonna continous and mainly finally the use of a db in Fastapi**
 
 
+Now our user has been created and save into our database 
+Let create some user and article for our 2 tables using  are mainly libraries and users 
+**So for Db intergration in fastapi we needed to create 3 files mainly**
+1. A database.py file for our db linkage in our case we used MYsql but we could used even portgres or another db system
+2. A model.py for for db models 
+3. Now let only needed our project.py for creating and storing user into our db.
+4. Let just now transform project.py into a simple crud 
+
+
+**Now let move on to Authentification and Authenriation  with Fastapi** 
+**What is Authentification ??** This is the process of verfication who is a user that is generally verifing the username and it email.So we can mainly sees that as Login 
+
+**What is Authorization ?**
+This is the process that checks if a user is been allowed to do a particular action or act.So if a user has an access to a particular service.
+This can mainly be seen from what a user and an admin can do in an app.
+
+
+**What and why to use JWT(Json web token)**
+**JWT stands for Json web token** and it mainly a compact token send by clients in other to prove that the are 
+**Token are been send with secret_keys** So that the server can verified that the have not been tampered.
+**No Server-side session Usage in needed**: Means everything inside the token is been verified.
+
+
+**How JWT works**
+1. User logs with credentials
+2. Server verified login and generates a JWT token
+3. Clients include this token in the Authentication header for further requests
+4. Server checks token validity before responding
+5. This pattern make scalable and stateless authentification possible.
+
+
+**Componnets needed for AUTH in Fastapi**
+When building login and protected routes in Fastapi, we typically used : 
+- **Outh2 with password and Bearer Token**
+- **JWT Generator token library know as pyJWT**
+- **Password hashing Libraries like passlib** So password should not be stored in db as plain text
+
+
+**How OAUTH2 PASSWORD FLOW WORKS  IN FASTAPI**
+Fastapi uses OAUTH2 with password and Bearer Token : 
+1. The Client send useranme+password to login endpoint.
+2. Server checks credentials
+3. Server returns a JWT token
+4. Client sends the token in an Authorization:Bearer<token> header
+5. Then Fastapi check token before allowing access.
+
+**So let create a Folder with name auth and then apply all this steps**
+1. Create the file with name auth_database.py so the authentification db.
+2. Also copy the create_table.py file to our auth folder and rename the new file as auth_table.py
+3. Install some other dependies  that is  **pyJWT,passlib,python-josh,python-multipart,pydantic** install all the package
+4. Then create a model.py for our auth system
+5. Let create a file know as schema.py that will contain our pydantic that will be used for our fastapi
+6. Then create  the utils.py for our password hashing 
+7. Now let add the main.py where we have to mention all our fastapi concepts.
+8. let Create a optional file that will not be push key.py in which we will create a random key and use it as secret
+9. Run the auth_table.py first and then run the main.py
+10. 
