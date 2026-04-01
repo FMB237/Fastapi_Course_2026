@@ -157,4 +157,4 @@ Fastapi uses OAUTH2 with password and Bearer Token :
 7. Now let add the main.py where we have to mention all our fastapi concepts.
 8. let Create a optional file that will not be push key.py in which we will create a random key and use it as secret
 9. Run the auth_table.py first and then run the main.py
-10. 
+10. We are done with all the auth file now let push it to github.
