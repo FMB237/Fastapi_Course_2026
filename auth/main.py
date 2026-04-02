@@ -1,4 +1,5 @@
 from datetime import datetime, timedelta
+import os
 
 #import jwt
 from fastapi import Depends, FastAPI, HTTPException, status
@@ -6,20 +7,20 @@ from fastapi.security import OAuth2PasswordRequestForm,OAuth2PasswordBearer
 from sqlalchemy.orm import Session
 from jose import JWTError, jwt
 
-import auth_model
-import schemas
-import utils
-from auth_database import get_db
+from auth import auth_model
+from auth import schemas
+from auth import utils
+from auth.auth_database import get_db
 
 
-SECRET_KEY = "qhEIdbt4YMSolYD5lYHf36hNtRKPW1Fr9Cws2kIGg7U"
-#SECRET_KEY = os.getenv("SECRET_KEY", "your-secret-key-change-in-production")
-ACCESS_TOKEN_EXPIRED_MINUTES = 30
+SECRET_KEY = os.getenv("SECRET_KEY", "your-secret-key-change-in-production")
+ALGORITHM = "HS256"
+ACCESS_TOKEN_EXPIRE_MINUTES = 30
 
 
 def create_access_token(data: dict) -> str:
     to_encode = data.copy()
-    expire = datetime.utcnow() + timedelta(minutes=ACCESS_TOKEN_EXPIRED_MINUTES)
+    expire = datetime.utcnow() + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
     to_encode.update({"exp": expire})
     encode_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
     return encode_jwt

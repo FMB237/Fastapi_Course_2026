@@ -1,7 +1,7 @@
 from sqlalchemy import inspect, text
 import time
-import auth_model
-from auth_database import Base, engine
+from auth import auth_model
+from auth.auth_database import Base, engine
 
 
 def wait_for_db(max_retries=30, delay=2):
