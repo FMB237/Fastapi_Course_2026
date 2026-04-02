@@ -1,5 +1,24 @@
 # FastAPI Complete Course 2026 🚀
+A comprehensive FastAPI course from **Zero to Hero** covering APIs, Databases, Authentication, and Docker.
 
+## 📚 Course Modules
+
+| Module | File | Description |
+|--------|------|-------------|
+| 1 | `main.py` | FastAPI basics, routing, HTTP methods |
+| 2 | `post.py` | Pydantic models, data validation |
+| 3 | `CRUD.py`, `student.py` | Complete CRUD operations |
+| 4 | `database.py`, `model.py`, `project.py` | SQLAlchemy ORM with MySQL |
+| 5 | `auth/` | JWT Authentication & Role-Based Access |
+| 6 | `Dockerfile`, `docker-compose.yml` | Docker containerization |
+
+## 🚀 Quick Start
+
+### With Docker (Recommended)
+```bash
+docker-compose up --build
+# Access API at http://localhost:8000
+# Access Docs at http://localhost:8000/docs
 A comprehensive FastAPI course that takes you from **Zero to Hero** in building modern, production-ready APIs with Python. This course covers everything from basic routing to advanced authentication with JWT and containerization with Docker.
 
 ## 📚 Table of Contents

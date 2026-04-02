@@ -1,7 +1,14 @@
 from sqlalchemy import inspect, text
 import time
-from auth import auth_model
-from auth.auth_database import Base, engine
+import sys
+
+# Handle imports for both direct execution and module execution
+try:
+    from auth import auth_model
+    from auth.auth_database import Base, engine
+except ImportError:
+    import auth_model
+    from auth_database import Base, engine
 
 
 def wait_for_db(max_retries=30, delay=2):
@@ -13,16 +20,13 @@ def wait_for_db(max_retries=30, delay=2):
             print("Database is ready!")
             return True
         except Exception as e:
-            print(f"Waiting for database... ({i+1}/{max_retries})")
+            print(f"Waiting for database... ({i+1}/{max_retries}): {e}")
             time.sleep(delay)
     raise Exception("Database not available")
 
 
 def create_tables() -> None:
     wait_for_db()
-    with engine.begin() as connection:
-        connection.execute(text("SELECT 1"))
-
     Base.metadata.create_all(bind=engine)
     print("Tables created successfully.")
 

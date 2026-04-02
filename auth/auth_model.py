@@ -1,6 +1,9 @@
 from sqlalchemy import Column, Integer, String
 
-from auth.auth_database import Base
+try:
+    from auth.auth_database import Base
+except ImportError:
+    from auth_database import Base
 
 
 class User(Base):
