@@ -1,0 +1,6 @@
+__pycahe__
+*.pyc
+*.pyo
+venv
+.env
+__pycahe__

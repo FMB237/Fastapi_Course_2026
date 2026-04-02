@@ -158,3 +158,40 @@ Fastapi uses OAUTH2 with password and Bearer Token :
 8. let Create a optional file that will not be push key.py in which we will create a random key and use it as secret
 9. Run the auth_table.py first and then run the main.py
 10. We are done with all the auth file now let push it to github.
+
+
+
+**Fastapi with docker**
+`How let us see how we can containarizer our fastapi app using docker 
+Personally i mainly knows how dockers functions but for containizing apps i'm still not skills enoughed.
+For this course the db i used and connected is already inside a docker container.
+For this projects we mainly usd libraries an modules like **pymysql,sqlalchemy for handling our db**
+For using docker to containaizer app we should note the version of the python modules we install on our pc for installing this dependecies when building our docker container.
+My code is mainly written on linux so the usage of docker for the app containerisation will not be a big deal since it already install on my system.
+So the main use of docker is to prevent developpers to say its works on me machine so with this all app are been package to work on all systems.
+So it is used to prevent users to fail to install the correct libraries for a project.
+With an already package app the deployment of all this on Cloud using docker is simple since i gonna have 3 containers : 
+- Frontend
+- Backend
+- Database 
+That will communicate with each others
+Docker containers are been stored on docker.hub so after containarization we can pull our app inside a container and run it as local on our pc
+So docker even permit to deploy apps in differcent verions.Docker prevents versions conflicts.
+For building this image we used a file known as Dockefile.`
+1. A Dockerfile is a file use to build a step-by-step image of our containarise app.
+2. Then the docker-compose.yml this is basically using docker to build and images that will have more than one service 
+- Like with docker-compose.yml we will launch our Frontend,Backend and DB into 3 differcent containers that will commnicate with eachone inside a simple docker network.
+3. After building our docker-compose file we will build them for docker-compose we used commans like  **docker-compose up --build**
+4. Then we will push our images to **docker.hub** for anything usage and Note docker.hub is the officially website where we can host our docker  images so that can later pull them for personal usage.
+5. Then wait for the other users answers and behaviour to our project or app.
+
+Since i already have docker install on linux i will only create an account in Docker.hub but i  think i already have an account.
+Okay i just login using my github account so i want already functional for me .
+
+Since we want to containarize our auth app we will create a Dockerfile for it inside the auth folder.
+- We gonna also create **.dockerignore** which woroks like a **.gitignore** which will simply ignore  some files in to our repo
+- Create a .env file for deployement and do nor forget to freeze our libraries using **pip freeze** to always used the same dependicies for our installations
+- Now all the python depencies for the app are present for other installations 
+- we simple gonna used the command **pip install -r requirements.txt**
+- Now go back and write the instructions in our Dockerfile
+- Bro when docker containrisation also modified the auth_database.py for it to be suitable for out developper using **os.getenv** variables before deployement

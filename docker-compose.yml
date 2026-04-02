@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql-db
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: fastapi_db
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  auth-service:
+    build: .
+    container_name: auth-app
+    environment:
+      SECRET_KEY: qhEIdbt4YMSolYD5lYHf36hNtRKPW1Fr9Cws2kIGg7U
+      MYSQL_USER: root
+      MYSQL_PASS: rootpass
+      MYSQL_HOST: mysql  # This is the service name - Docker DNS resolves it
+      MYSQL_PORT: 3306
+      MYSQL_DATABASE: fastapi_db
+    ports:
+      - "8000:8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  mysql_data:

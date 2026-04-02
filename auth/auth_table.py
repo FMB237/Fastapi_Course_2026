@@ -1,10 +1,25 @@
 from sqlalchemy import inspect, text
-
+import time
 import auth_model
 from auth_database import Base, engine
 
 
+def wait_for_db(max_retries=30, delay=2):
+    """Wait for database to be ready"""
+    for i in range(max_retries):
+        try:
+            with engine.connect() as conn:
+                conn.execute(text("SELECT 1"))
+            print("Database is ready!")
+            return True
+        except Exception as e:
+            print(f"Waiting for database... ({i+1}/{max_retries})")
+            time.sleep(delay)
+    raise Exception("Database not available")
+
+
 def create_tables() -> None:
+    wait_for_db()
     with engine.begin() as connection:
         connection.execute(text("SELECT 1"))
 
@@ -13,6 +28,7 @@ def create_tables() -> None:
 
 
 def sync_auth_users_schema() -> None:
+    wait_for_db()
     inspector = inspect(engine)
     if "auth_users" not in inspector.get_table_names():
         create_tables()

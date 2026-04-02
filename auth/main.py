@@ -13,7 +13,7 @@ from auth_database import get_db
 
 
 SECRET_KEY = "qhEIdbt4YMSolYD5lYHf36hNtRKPW1Fr9Cws2kIGg7U"
-ALGORITHM = "HS256"
+#SECRET_KEY = os.getenv("SECRET_KEY", "your-secret-key-change-in-production")
 ACCESS_TOKEN_EXPIRED_MINUTES = 30
 
 
