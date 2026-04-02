@@ -195,3 +195,11 @@ Since we want to containarize our auth app we will create a Dockerfile for it in
 - we simple gonna used the command **pip install -r requirements.txt**
 - Now go back and write the instructions in our Dockerfile
 - Bro when docker containrisation also modified the auth_database.py for it to be suitable for out developper using **os.getenv** variables before deployement
+After the docker config and image creation we can pull this images to docker.hub for further usage of this images in some suitable projects.
+
+
+This is done by using the following commands
+1. Login to your docker accpunt using **docker login**
+2. Tag the image **docker tag fastapi-auth:latest fmb237/fastapi-auth:latest**
+3. Push the docker image to the repo i created for it
+4. docker push fmb237/fastapi-auth:latest

@@ -502,3 +502,140 @@ This course was created with passion for learning and sharing knowledge about mo
 <p align="center">
   <b>Built with ❤️ using FastAPI & Python</b>
 </p>
+---
+
+## 🐳 Docker Hub Repository
+
+### Pull and Run
+
+This project is containerized and available on Docker Hub. You can pull and run it anywhere:
+
+```bash
+# Pull the image from Docker Hub
+docker pull yourusername/fastapi-auth:latest
+
+# Run with environment variables
+docker run -d \
+  -p 8000:8000 \
+  -e SECRET_KEY="your-secret-key-here" \
+  -e MYSQL_USER="root" \
+  -e MYSQL_PASS="your-password" \
+  -e MYSQL_HOST="your-mysql-host" \
+  -e MYSQL_DATABASE="fastapi_db" \
+  --name fastapi-auth \
+  yourusername/fastapi-auth:latest
+```
+
+### Docker Compose (Production)
+
+Create a `docker-compose.prod.yml`:
+
+```yaml
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql-prod
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: fastapi_db
+    volumes:
+      - mysql_prod_data:/var/lib/mysql
+    networks:
+      - prod-network
+
+  auth-service:
+    image: yourusername/fastapi-auth:latest  # Pulled from Docker Hub
+    container_name: fastapi-auth-prod
+    environment:
+      SECRET_KEY: ${SECRET_KEY}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASS: ${MYSQL_PASS}
+      MYSQL_HOST: mysql
+      MYSQL_DATABASE: fastapi_db
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mysql
+    networks:
+      - prod-network
+
+volumes:
+  mysql_prod_data:
+
+networks:
+  prod-network:
+```
+
+Run with:
+```bash
+docker-compose -f docker-compose.prod.yml up -d
+```
+
+### Environment Variables
+
+| Variable | Description | Required |
+|----------|-------------|----------|
+| `SECRET_KEY` | JWT signing key (generate strong key) | ✅ Yes |
+| `MYSQL_USER` | Database username | ✅ Yes |
+| `MYSQL_PASS` | Database password | ✅ Yes |
+| `MYSQL_HOST` | MySQL host (service name in Docker) | ✅ Yes |
+| `MYSQL_PORT` | MySQL port (default: 3306) | ❌ No |
+| `MYSQL_DATABASE` | Database name | ✅ Yes |
+
+### Build and Push Your Own
+
+```bash
+# Login to Docker Hub
+docker login
+
+# Build image
+docker build -t yourusername/fastapi-auth:latest .
+
+# Tag with version
+docker tag yourusername/fastapi-auth:latest yourusername/fastapi-auth:v1.0.0
+
+# Push to Docker Hub
+docker push yourusername/fastapi-auth:latest
+docker push yourusername/fastapi-auth:v1.0.0
+```
+
+---
+
+## 📋 Project Ideas & Next Steps
+
+Ready to build more? Check out **[project.md](./project.md)** for **10 production-ready project ideas** including:
+
+- 📋 Task Management System
+- 🛒 E-Commerce Platform  
+- ✍️ Blog CMS
+- 📚 Learning Management System
+- 🏥 Telemedicine Platform
+- 🏠 Real Estate Listing
+- 🍔 Food Delivery App
+- 🏨 Hotel Booking System
+- 💳 SaaS Subscription Platform
+
+Each project includes:
+- ✅ Detailed feature list
+- ✅ Database schema examples
+- ✅ Difficulty rating
+- ✅ Recommended tech stack
+
+**Recommended Starter:** Task Management API - Uses your existing auth system with clear CRUD operations.
+
+---
+
+## 🌟 Support This Project
+
+If you found this course helpful:
+
+- ⭐ Star the repository
+- 🐳 Pull the Docker image
+- 🍴 Fork and build your own projects
+- 📢 Share with fellow developers
+
+---
+
+**Built with ❤️ using FastAPI & Python** 🐍
