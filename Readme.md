@@ -594,11 +594,11 @@ docker login
 docker build -t yourusername/fastapi-auth:latest .
 
 # Tag with version
-docker tag yourusername/fastapi-auth:latest yourusername/fastapi-auth:v1.0.0
+docker tag fmb237/fastapi-auth:latest fmb237/fastapi-auth:v1.0.0
 
 # Push to Docker Hub
-docker push yourusername/fastapi-auth:latest
-docker push yourusername/fastapi-auth:v1.0.0
+docker push fmb237/fastapi-auth:latest
+docker push fmb237/fastapi-auth:v1.0.0
 ```
 
 ---
